@@ -1,0 +1,13 @@
+version: 1
+layers:
+  domain: "src/domain"
+  app: "src/app"
+  infra: "src/infra"
+rules:
+  layering:
+    deny:
+      - { from: domain, to: app }
+      - { from: domain, to: infra }
+      - { from: app, to: infra }
+reporting:
+  human: false

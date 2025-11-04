@@ -26,5 +26,9 @@
     "typescript": "^5.3.3",
     "vitest": "^1.0.4"
   },
-  "dependencies": {}
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.8.1"
+  }
 }

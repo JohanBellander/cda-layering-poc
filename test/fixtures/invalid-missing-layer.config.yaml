@@ -1,0 +1,8 @@
+version: 1
+layers:
+  domain: "src/domain"
+  infra: "src/infra"
+rules:
+  layering:
+    deny:
+      - { from: domain, to: app }
