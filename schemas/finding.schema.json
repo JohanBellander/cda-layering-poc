@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cda-poc.example.com/schemas/finding.schema.json",
+  "title": "CDA Finding Schema",
+  "description": "Schema for a single finding (violation or informational message)",
+  "type": "object",
+  "required": ["ruleId", "severity", "message"],
+  "properties": {
+    "ruleId": {
+      "type": "string",
+      "pattern": "^[a-z]+\\.[a-z0-9-]+$",
+      "description": "Rule identifier in format <domain>.<action>"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["error", "warn", "info"],
+      "description": "Finding severity level"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable finding message"
+    },
+    "location": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "POSIX-style relative path from root"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Line number (1-indexed)"
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Column number (1-indexed)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggest": {
+      "type": "string",
+      "description": "Optional remediation suggestion"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(arch|layering|ux|primary-action|x-[a-z][a-z0-9-]*)$",
+        "description": "Tag must be canonical (arch, layering, ux, primary-action) or start with x-"
+      },
+      "uniqueItems": true,
+      "description": "Categorization tags"
+    }
+  },
+  "additionalProperties": false
+}

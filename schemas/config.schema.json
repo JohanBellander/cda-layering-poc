@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cda-poc.example.com/schemas/config.schema.json",
+  "title": "CDA Config Schema",
+  "description": "Configuration schema for CDA layering PoC tool",
+  "type": "object",
+  "required": ["version", "layers", "rules"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Config format version"
+    },
+    "layers": {
+      "type": "object",
+      "description": "Layer name to path mapping",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-zA-Z][a-zA-Z0-9_-]*$": {
+          "type": "string",
+          "description": "Relative path from root to layer directory"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "description": "Rule configurations",
+      "required": ["layering"],
+      "properties": {
+        "layering": {
+          "type": "object",
+          "required": ["deny"],
+          "properties": {
+            "deny": {
+              "type": "array",
+              "description": "List of forbidden layer import edges",
+              "items": {
+                "type": "object",
+                "required": ["from", "to"],
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "description": "Source layer name"
+                  },
+                  "to": {
+                    "type": "string",
+                    "description": "Target layer name"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "reporting": {
+      "type": "object",
+      "description": "Output format options",
+      "properties": {
+        "human": {
+          "type": "boolean",
+          "description": "Enable human-readable summary output"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

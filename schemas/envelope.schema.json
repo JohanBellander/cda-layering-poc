@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cda-poc.example.com/schemas/envelope.schema.json",
+  "title": "CDA Envelope Schema",
+  "description": "Schema for CDA tool output envelope with findings, metadata, and optional error",
+  "type": "object",
+  "required": ["version", "tool", "meta", "findings"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "cda.findings.v1",
+      "description": "Envelope format version"
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Tool name"
+        },
+        "version": {
+          "type": "string",
+          "description": "Tool version"
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta": {
+      "type": "object",
+      "required": ["root", "generatedAt", "durationMs", "configHash", "pathStyle"],
+      "properties": {
+        "root": {
+          "type": "string",
+          "description": "Root directory path for analysis"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Execution duration in milliseconds"
+        },
+        "fileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of files scanned"
+        },
+        "importCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of import statements parsed"
+        },
+        "scanMode": {
+          "type": "string",
+          "description": "Parsing mode used (e.g., regex, ast)"
+        },
+        "configHash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "description": "SHA-256 hash of config file"
+        },
+        "pathStyle": {
+          "type": "string",
+          "enum": ["posix", "windows"],
+          "description": "Path normalization style applied"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "toolDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "description": "SHA-256 hash of tool source code"
+        },
+        "policy": {
+          "type": "string",
+          "description": "Execution policy constraints"
+        }
+      },
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "finding.schema.json"
+      },
+      "description": "List of findings (violations and informational messages)"
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": ["CONFIG_INVALID", "SCHEMA_MISMATCH", "RUNTIME_FAILURE", "INTERNAL_ERROR"],
+          "description": "Error code"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Error description"
+        }
+      },
+      "additionalProperties": false
+    },
+    "debug": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Debug messages (only present with --debug flag)"
+    }
+  },
+  "additionalProperties": false
+}
