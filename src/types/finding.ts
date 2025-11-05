@@ -3,6 +3,8 @@
  * Spec Refs: §5.2, §6.3, §8, §20, §23.4
  */
 
+import { CANONICAL_TAGS, isValidTag } from '../core/tags.js';
+
 /**
  * Severity levels for findings
  * - error: Enforced architectural constraint violated → affects exit code
@@ -51,9 +53,9 @@ export interface Finding {
 }
 
 /**
- * Canonical tags that don't require x- prefix
+ * Re-export CANONICAL_TAGS for convenience
  */
-export const CANONICAL_TAGS = ['arch', 'layering', 'ux', 'primary-action'] as const;
+export { CANONICAL_TAGS } from '../core/tags.js';
 
 /**
  * Validates a rule ID against the format: ^[a-z]+\.[a-z0-9-]+$
@@ -62,20 +64,6 @@ export const CANONICAL_TAGS = ['arch', 'layering', 'ux', 'primary-action'] as co
  */
 export function isValidRuleId(ruleId: string): boolean {
   return /^[a-z]+\.[a-z0-9-]+$/.test(ruleId);
-}
-
-/**
- * Validates a tag against canonical tags or x- prefix requirement
- * @param tag - The tag to validate
- * @returns true if valid, false otherwise
- */
-export function isValidTag(tag: string): boolean {
-  // Check if it's a canonical tag
-  if (CANONICAL_TAGS.includes(tag as any)) {
-    return true;
-  }
-  // Check if it starts with x- and follows the pattern
-  return /^x-[a-z][a-z0-9-]*$/.test(tag);
 }
 
 /**

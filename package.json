@@ -1,9 +1,12 @@
 {
   "name": "cda-layering-poc",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "CDA Layering PoC - Proof of concept for CDA architecture layering rules",
   "main": "dist/index.js",
   "type": "module",
+  "bin": {
+    "cda-layering-poc": "./dist/bin/cda-layering-poc.js"
+  },
   "engines": {
     "node": ">=20.0.0"
   },

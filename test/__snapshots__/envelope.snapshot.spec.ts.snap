@@ -1,0 +1,101 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`envelope snapshot > should produce expected JSON structure for error case 1`] = `
+"{
+  "version": "cda.findings.v1",
+  "tool": {
+    "name": "cda-poc",
+    "version": "0.1.0"
+  },
+  "meta": {
+    "root": "./sample",
+    "generatedAt": "2025-11-04T12:00:00Z",
+    "durationMs": 15,
+    "configHash": "sha256:abc123",
+    "pathStyle": "posix"
+  },
+  "findings": [],
+  "error": {
+    "code": "CONFIG_INVALID",
+    "message": "Missing layer key \\"app\\""
+  },
+  "debug": [
+    "config validation failed at rules.layering.deny[0].from"
+  ]
+}"
+`;
+
+exports[`envelope snapshot > should produce expected JSON structure for success case 1`] = `
+"{
+  "version": "cda.findings.v1",
+  "tool": {
+    "name": "cda-poc",
+    "version": "0.1.0"
+  },
+  "meta": {
+    "root": "./sample",
+    "generatedAt": "2025-11-04T12:00:00Z",
+    "durationMs": 183,
+    "fileCount": 42,
+    "importCount": 128,
+    "scanMode": "regex",
+    "configHash": "sha256:abc123def456789",
+    "pathStyle": "posix"
+  },
+  "findings": [
+    {
+      "ruleId": "layering.forbid-imports",
+      "severity": "error",
+      "message": "src/domain/order.ts imports src/app/ui/page.ts (domain→app forbidden)",
+      "location": {
+        "path": "src/domain/order.ts",
+        "line": 3
+      },
+      "suggest": "Move orchestration code into app layer or inject interface.",
+      "tags": [
+        "arch",
+        "layering"
+      ]
+    },
+    {
+      "ruleId": "layering.layer-stats",
+      "severity": "info",
+      "message": "layers: domain(7 files), app(4 files), infra(2 files)",
+      "tags": [
+        "layering"
+      ]
+    }
+  ],
+  "provenance": {
+    "toolDigest": "sha256:fedcba987654321",
+    "policy": "no-network"
+  }
+}"
+`;
+
+exports[`envelope snapshot > should produce expected JSON structure without optional fields 1`] = `
+"{
+  "version": "cda.findings.v1",
+  "tool": {
+    "name": "cda-poc",
+    "version": "0.1.0"
+  },
+  "meta": {
+    "root": "./sample",
+    "generatedAt": "2025-11-04T12:00:00Z",
+    "durationMs": 100,
+    "configHash": "sha256:minimal",
+    "pathStyle": "posix"
+  },
+  "findings": [
+    {
+      "ruleId": "layering.layer-stats",
+      "severity": "info",
+      "message": "layers: domain(0 files)",
+      "tags": [
+        "layering"
+      ]
+    }
+  ]
+}"
+`;

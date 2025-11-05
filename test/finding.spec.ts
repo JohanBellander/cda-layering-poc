@@ -7,12 +7,12 @@ import { describe, it, expect } from 'vitest';
 import {
   FindingBuilder,
   isValidRuleId,
-  isValidTag,
   CANONICAL_TAGS,
   SEVERITY_RANK,
   type Finding,
   type Severity,
 } from '../src/types/finding';
+import { isValidTag } from '../src/core/tags';
 
 describe('Finding Types', () => {
   describe('SEVERITY_RANK', () => {

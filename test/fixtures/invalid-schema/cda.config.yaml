@@ -1,0 +1,6 @@
+version: 1
+layers:
+  domain: "src/domain"
+rules:
+  # Missing layering.deny array
+  layering: {}

@@ -1,0 +1,45 @@
+{
+  "version": "cda.findings.v1",
+  "tool": {
+    "name": "cda-layering-poc",
+    "version": "1.0.0"
+  },
+  "meta": {
+    "root": "C:\\Users\\Johan.Bellander\\Projects\\CDAPoC\\test\\fixtures\\violation-project",
+    "generatedAt": "2025-11-05T10:19:59.526Z",
+    "durationMs": 49,
+    "fileCount": 2,
+    "importCount": 1,
+    "scanMode": "regex",
+    "configHash": "sha256:7117b9dca3d9d9c33fb50bdeb7068701bd93de925905da62a6d97535629c8729",
+    "pathStyle": "posix"
+  },
+  "findings": [
+    {
+      "ruleId": "layering.forbid-imports",
+      "severity": "error",
+      "message": "src/domain imports src/app (domain→app forbidden)",
+      "location": {
+        "path": "src/domain/order.ts",
+        "line": 1
+      },
+      "suggest": "Move orchestration code into app layer or inject interface.",
+      "tags": [
+        "arch",
+        "layering"
+      ]
+    },
+    {
+      "ruleId": "layering.layer-stats",
+      "severity": "info",
+      "message": "layers: domain(1 files), app(1 files)",
+      "tags": [
+        "layering"
+      ]
+    }
+  ],
+  "provenance": {
+    "toolDigest": "sha256:f01c346c01aaf75e57ed54e3458ec64b24ba78ab4e9623085fc4847297ed968d",
+    "policy": "no-network"
+  }
+}

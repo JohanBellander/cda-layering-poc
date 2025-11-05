@@ -1,0 +1,7 @@
+version: 1
+layers:
+  domain: "src/domain"
+  app: "src/app"
+rules:
+  layering:
+    deny: []

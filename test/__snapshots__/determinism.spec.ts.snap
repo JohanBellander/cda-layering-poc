@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Determinism Tests > Envelope stability > should maintain snapshot stability 1`] = `
+"{
+  "version": "cda.findings.v1",
+  "tool": {
+    "name": "cda-poc",
+    "version": "0.1.0"
+  },
+  "meta": {
+    "root": "./test",
+    "generatedAt": "2025-11-05T12:00:00Z",
+    "durationMs": 150,
+    "fileCount": 3,
+    "importCount": 5,
+    "scanMode": "regex",
+    "configHash": "sha256:determinism-test",
+    "pathStyle": "posix"
+  },
+  "findings": [
+    {
+      "ruleId": "layering.forbid-imports",
+      "severity": "error",
+      "message": "src/domain/order.ts imports src/app/ui.ts (domain→app forbidden)",
+      "location": {
+        "path": "src/domain/order.ts",
+        "line": 3
+      },
+      "suggest": "Move orchestration code into app layer.",
+      "tags": [
+        "arch",
+        "layering"
+      ]
+    },
+    {
+      "ruleId": "layering.layer-stats",
+      "severity": "info",
+      "message": "layers: domain(2 files), app(1 files)",
+      "tags": [
+        "layering"
+      ]
+    }
+  ],
+  "provenance": {
+    "toolDigest": "sha256:stable-digest",
+    "policy": "no-network"
+  }
+}"
+`;
