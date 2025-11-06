@@ -25,6 +25,12 @@ This tool analyzes TypeScript source code to detect layering violations based on
 npm install cda-layering-poc
 ```
 
+**One-liner (Windows PowerShell):**
+
+```powershell
+git clone https://github.com/JohanBellander/cda-layering-poc.git; cd cda-layering-poc; npm install; npm run build; npm link
+```
+
 **From Source:**
 
 ```bash
